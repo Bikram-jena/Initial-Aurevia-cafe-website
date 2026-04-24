@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+}
+
+* {
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    linear-gradient(135deg, rgba(104, 213, 200, 0.05), transparent 26rem),
+    linear-gradient(225deg, rgba(184, 111, 63, 0.12), transparent 24rem),
+    #070706;
+  font-family: "Inter", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(216, 180, 106, 0.35);
+  color: #fff8e8;
+}
+
+.noise-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  z-index: 1;
+  background-image:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.04), transparent 24%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.035) 0,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  mix-blend-mode: screen;
+}
+
+.premium-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.premium-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgba(245, 234, 210, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 234, 210, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+
+.premium-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(105deg, transparent 5%, rgba(216, 180, 106, 0.12) 22%, transparent 37%),
+    linear-gradient(250deg, transparent 18%, rgba(104, 213, 200, 0.09) 42%, transparent 62%);
+  animation: beamShift 12s ease-in-out infinite alternate;
+}
+
+.hero-media {
+  background-image:
+    linear-gradient(90deg, rgba(7, 7, 6, 0.92), rgba(7, 7, 6, 0.42), rgba(7, 7, 6, 0.84)),
+    url("https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1800&q=86");
+  background-size: cover;
+  background-position: center;
+}
+
+.glass {
+  background: linear-gradient(135deg, rgba(255, 248, 232, 0.1), rgba(255, 248, 232, 0.035));
+  border: 1px solid rgba(245, 234, 210, 0.16);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(18px);
+}
+
+.gold-line {
+  position: relative;
+}
+
+.gold-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.75rem;
+  width: 7rem;
+  height: 1px;
+  background: linear-gradient(90deg, #d8b46a, transparent);
+}
+
+.clip-corner {
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+}
+
+.image-treatment {
+  filter: saturate(0.82) contrast(1.08) brightness(0.86);
+}
+
+.masonry {
+  column-count: 1;
+  column-gap: 1rem;
+}
+
+.masonry > button {
+  break-inside: avoid;
+}
+
+@media (min-width: 640px) {
+  .masonry {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry {
+    column-count: 3;
+  }
+}
+
+@keyframes beamShift {
+  0% {
+    transform: translate3d(-3%, -1%, 0) skewX(-4deg);
+    opacity: 0.55;
+  }
+
+  100% {
+    transform: translate3d(3%, 1%, 0) skewX(4deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes gridPan {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 72px 72px;
+  }
+}
+
+@keyframes emberPulse {
+  0%,
+  100% {
+    transform: scaleX(0.35);
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.animated-grid {
+  background-image:
+    linear-gradient(rgba(245, 234, 210, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 234, 210, 0.08) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: gridPan 16s linear infinite;
+}
+
+.hero-vessel {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  min-height: 420px;
+}
+
+.hero-vessel::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border: 1px solid rgba(216, 180, 106, 0.28);
+  transform: rotate(-4deg);
+}
+
+.hero-vessel::after {
+  content: "";
+  position: absolute;
+  inset: 17% 12%;
+  border: 1px solid rgba(104, 213, 200, 0.22);
+  transform: rotate(5deg);
+}
+
+.liquid-line {
+  transform-origin: left;
+  animation: emberPulse 2.6s ease-in-out infinite;
+}
+
+.page-pad {
+  padding-top: 8rem;
+}
+
+@media (max-width: 767px) {
+  .page-pad {
+    padding-top: 6.5rem;
+  }
+
+  .hero-vessel {
+    min-height: 340px;
+  }
+}
